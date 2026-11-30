@@ -19,5 +19,6 @@ package kit.CangjieKit
 public import ohos.ark_interop.*
 public import ohos.ark_interop_helper.*
 public import ohos.ark_interop_macro.*
+public import ohos.array_buffer
 public import ohos.business_exception.*
 public import ohos.callback_invoke.*
