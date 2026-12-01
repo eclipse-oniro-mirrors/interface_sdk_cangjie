@@ -17,6 +17,7 @@
 
 package ohos.multimedia.image
 
+import ohos.business_exception.AsyncCallback
 import ohos.callback_invoke.Callback0Argument
 import ohos.graphics.color_space_manager.ColorSpaceManager
 import ohos.labels.APILevel
@@ -1713,6 +1714,88 @@ extend DecodingDynamicRange <: Equatable<DecodingDynamicRange> {
 }
 
 /**
+ * Enumerates the anti-aliasing levels.
+ */
+@!APILevel[
+    since: "26.1.0",
+    syscap: "SystemCapability.Multimedia.Image.Core"
+]
+public enum AntiAliasingLevel {
+    /**
+     * Nearest neighbor interpolation.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.Multimedia.Image.Core"
+    ]
+    NoneLevel
+    |
+    /**
+     * Bilinear interpolation.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.Multimedia.Image.Core"
+    ]
+    Low
+    |
+    /**
+     * Bilinear interpolation with mipmap enabled. You are advised to use this value when zooming out an image.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.Multimedia.Image.Core"
+    ]
+    Medium
+    |
+    /**
+     * Cubic interpolation.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.Multimedia.Image.Core"
+    ]
+    High
+    | ...
+}
+
+extend AntiAliasingLevel <: ToString {
+    /**
+     * Converts the AntiAliasingLevel to its string representation.
+     * @returns { String } A string representation of the AntiAliasingLevel.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.Multimedia.Image.Core"
+    ]
+    public func toString(): String
+}
+
+extend AntiAliasingLevel <: Equatable<AntiAliasingLevel> {
+    /**
+     * Compares this AntiAliasingLevel with another for equality.
+     * @param { AntiAliasingLevel } other - The AntiAliasingLevel to compare with.
+     * @returns { Bool } True if both modes are equal, false otherwise.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.Multimedia.Image.Core"
+    ]
+    public operator func ==(other: AntiAliasingLevel): Bool
+
+    /**
+     * Compares this AntiAliasingLevel with another for inequality.
+     * @param { AntiAliasingLevel } other - The AntiAliasingLevel to compare with.
+     * @returns { Bool } True if both modes are not equal, false otherwise.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.Multimedia.Image.Core"
+    ]
+    public operator func !=(other: AntiAliasingLevel): Bool
+}
+
+/**
  * Enumerates packing dynamic range.
  */
 @!APILevel[
@@ -2801,4 +2884,46 @@ public class PixelMap {
         workerthread: true
     ]
     public func release(): Unit
+
+    /**
+     * Scales the PixelMap in the horizontal and/or vertical dimensions.
+     *
+     * @param { Float32 } x - The scale ratio of width. Unit: Percentage.
+     * @param { Float32 } y - The scale ratio of height. Unit: Percentage.
+     * @param { ?AntiAliasingLevel } [level] - The anti-aliasing algorithm to be used. Default value: None.
+     * @throws { BusinessException } 7600104 - Failed to get image data.
+     *     Possible cause: Internal data is corrupted. Please check the logs for detailed information.
+     * @throws { BusinessException } 7600105 - The PixelMap has been released.
+     * @throws { BusinessException } 7600106 - The PixelMap has been passed to another thread.
+     * @throws { BusinessException } 7600201 - Unsupported operation because the PixelMap is locked.
+     * @throws { BusinessException } 7600206 - Invalid parameter.
+     * @throws { BusinessException } 7600301 - Failed to allocate memory.
+     *     Possible causes: 1. The resulting PixelMap size is too large. 2. The system is out of memory.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.Multimedia.Image.Core",
+        throwexception: true
+    ]
+    public func applyScaleSync(x: Float32, y: Float32, level!: ?AntiAliasingLevel = None): Unit
+
+    /**
+     * The method is used for the transformation of the image formats. Pixel data will be changed by calling this
+     * method.
+     *
+     * @param { PixelMapFormat } targetPixelFormat - The pixel format for pixelmap conversion.
+     * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation is successful,
+     *     **err** is **undefined**; otherwise, **err** is an error object.
+     * @throws { BusinessException } 62980115 - Invalid input parameter.
+     * @throws { BusinessException } 62980111 - The image source data is incomplete.
+     * @throws { BusinessException } 62980274 - The conversion failed.
+     * @throws { BusinessException } 62980276 - The type to be converted is an unsupported target pixel format.
+     * @throws { BusinessException } 62980178 - Failed to create the pixelmap.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.Multimedia.Image.Core",
+        throwexception: true
+    ]
+    public func convertPixelFormat(targetPixelFormat: PixelMapFormat, callback: AsyncCallback<Unit>): Unit
 }
