@@ -17,6 +17,7 @@
 
 package ohos.web.webview
 
+import ohos.array_buffer.ArrayBuffer
 import ohos.base.ResourceStr
 import ohos.business_exception.AsyncCallback
 import ohos.callback_invoke.Callback
