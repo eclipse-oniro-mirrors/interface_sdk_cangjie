@@ -17,6 +17,7 @@
 
 package ohos.wifi_manager
 
+import ohos.array_buffer.UInt8Array
 import ohos.callback_invoke.{Callback1Argument, CallbackObject}
 import ohos.business_exception.AsyncCallback
 import ohos.labels.APILevel
