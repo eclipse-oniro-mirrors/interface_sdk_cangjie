@@ -103,5 +103,7 @@ FfiMMAARSetAudioEffectMode;
 FfiMMAARSetChannelBlendMode;
 FfiMMAARSetDefaultOutputDevice;
 FfiMMAAROnWithFrame;
+FfiMMAARSubscribeFrame;
+FfiMMAARUnsubscribeFrame;
 FfiMMAAROn;
 FfiMMAAROnWriteData;
