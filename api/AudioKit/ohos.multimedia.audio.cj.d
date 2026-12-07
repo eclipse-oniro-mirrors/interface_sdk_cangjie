@@ -60,13 +60,14 @@ public class AudioCapturer {
      * result.
      *
      * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation is successful,
-     *     **err** is **undefined**; otherwise, **err** is an error object. If the operation fails, an error object with
-     *     the following error code is returned:<br>Error code 6800301: indicates abnormal status, focus preemption
-     *     failure, and abnormal system processing. For details, see system logs.
+     *     **err** is **undefined**; otherwise, **err** is an error object.
+     * @throws { BusinessException } 6800301 - Reported through the callback if starting the audio capturer fails due to
+     *     a state error, focus preemption failure, or a system error. See the system logs for details.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Audio.Capturer"
+        syscap: "SystemCapability.Multimedia.Audio.Capturer",
+        throwexception: true
     ]
     public func start(callback: AsyncCallback<Unit>): Unit
     /**
@@ -88,10 +89,12 @@ public class AudioCapturer {
      *
      * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**; otherwise, **err** is an error object.
+     * @throws { BusinessException } 6800301 - Reported through the callback if the audio capturer cannot be stopped.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Audio.Capturer"
+        syscap: "SystemCapability.Multimedia.Audio.Capturer",
+        throwexception: true
     ]
     public func stop(callback: AsyncCallback<Unit>): Unit
     /**
@@ -99,10 +102,12 @@ public class AudioCapturer {
      *
      * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**; otherwise, **err** is an error object.
+     * @throws { BusinessException } 6800301 - Reported through the callback if the audio capturer cannot be released.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Audio.Capturer"
+        syscap: "SystemCapability.Multimedia.Audio.Capturer",
+        throwexception: true
     ]
     public func release(callback: AsyncCallback<Unit>): Unit
     /**
@@ -1563,10 +1568,12 @@ public class AudioRenderer {
      * @param { AsyncCallback<AudioEffectMode> } callback - Callback used to return the result. If the operation is
      *     successful, **err** is **undefined** and **data** is the audio effect mode obtained; otherwise, **err** is an
      *     error object.
+     * @throws { BusinessException } 6800301 - Reported through the callback if the renderer instance is unavailable.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Audio.Renderer"
+        syscap: "SystemCapability.Multimedia.Audio.Renderer",
+        throwexception: true
     ]
     public func getAudioEffectMode(callback: AsyncCallback<AudioEffectMode>): Unit
     /**
@@ -1587,13 +1594,14 @@ public class AudioRenderer {
      * Starts this audio renderer. This API uses an asynchronous callback to return the result.
      *
      * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation is successful,
-     *     **err** is **undefined**; otherwise, **err** is an error object. If the operation fails, an error object with
-     *     one of the following error codes is returned:<br>Error code 6800301: indicates abnormal status, focus
-     *     preemption failure, and abnormal system processing. For details, see system logs.
+     *     **err** is **undefined**; otherwise, **err** is an error object.
+     * @throws { BusinessException } 6800301 - Reported through the callback if starting the audio renderer fails due to
+     *     a state error, focus preemption failure, or a system error. See the system logs for details.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Audio.Renderer"
+        syscap: "SystemCapability.Multimedia.Audio.Renderer",
+        throwexception: true
     ]
     public func start(callback: AsyncCallback<Unit>): Unit
     /**
@@ -1625,10 +1633,12 @@ public class AudioRenderer {
      *
      * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**; otherwise, **err** is an error object.
+     * @throws { BusinessException } 6800301 - Reported through the callback if draining the renderer buffer fails.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Audio.Renderer"
+        syscap: "SystemCapability.Multimedia.Audio.Renderer",
+        throwexception: true
     ]
     public func drain(callback: AsyncCallback<Unit>): Unit
     /**
@@ -1651,10 +1661,12 @@ public class AudioRenderer {
      *
      * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**; otherwise, **err** is an error object.
+     * @throws { BusinessException } 6800301 - Reported through the callback if the audio renderer cannot be paused.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Audio.Renderer"
+        syscap: "SystemCapability.Multimedia.Audio.Renderer",
+        throwexception: true
     ]
     public func pause(callback: AsyncCallback<Unit>): Unit
     /**
@@ -1662,10 +1674,12 @@ public class AudioRenderer {
      *
      * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**; otherwise, **err** is an error object.
+     * @throws { BusinessException } 6800301 - Reported through the callback if the audio renderer cannot be stopped.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Audio.Renderer"
+        syscap: "SystemCapability.Multimedia.Audio.Renderer",
+        throwexception: true
     ]
     public func stop(callback: AsyncCallback<Unit>): Unit
     /**
@@ -1673,10 +1687,12 @@ public class AudioRenderer {
      *
      * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**; otherwise, **err** is an error object.
+     * @throws { BusinessException } 6800301 - Reported through the callback if the audio renderer cannot be released.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Audio.Renderer"
+        syscap: "SystemCapability.Multimedia.Audio.Renderer",
+        throwexception: true
     ]
     public func release(callback: AsyncCallback<Unit>): Unit
     /**
@@ -1729,10 +1745,15 @@ public class AudioRenderer {
      * @param { Float64 } volume - Volume to set, which is in the range [0.0, 1.0].
      * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**; otherwise, **err** is an error object.
+     * @throws { BusinessException } 6800104 - Reported through the callback if the volume is less than 0.0 or greater
+     *     than 1.0.
+     * @throws { BusinessException } 6800301 - Reported through the callback if the audio renderer cannot set the
+     *     volume.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Audio.Renderer"
+        syscap: "SystemCapability.Multimedia.Audio.Renderer",
+        throwexception: true
     ]
     public func setVolume(volume: Float64, callback: AsyncCallback<Unit>): Unit
     /**
@@ -4272,14 +4293,16 @@ public func getAudioManager(): AudioManager
  * @param { AudioCapturerOptions } options - Capturer configurations.
  * @param { AsyncCallback<AudioCapturer> } callback - Callback used to return the result. If the operation is
  *     successful, **err** is **undefined** and **data** is the AudioCapturer instance obtained; otherwise, **err** is
- *     an error object. If the operation fails, an error object with one of the following error codes is returned:<br>
- *     Error code 6800301: indicates a parameter verification exception, permission verification exception, or system
- *     processing exception. For details, see system logs.<br>Error code 6800101: indicates that a mandatory parameter
- *     is null or the parameter type is incorrect.
+ *     an error object.
+ * @throws { BusinessException } 6800101 - Thrown before scheduling the callback if the stream uses
+ *     AudioSampleFormat.SampleFormatInvalid.
+ * @throws { BusinessException } 6800301 - Reported through the callback if native capturer creation fails because of
+ *     invalid audio configuration, a permission check failure, or a system error.
  */
 @!APILevel[
     since: "26.1.0",
-    syscap: "SystemCapability.Multimedia.Audio.Capturer"
+    syscap: "SystemCapability.Multimedia.Audio.Capturer",
+    throwexception: true
 ]
 public func createAudioCapturer(options: AudioCapturerOptions, callback: AsyncCallback<AudioCapturer>): Unit
 
@@ -4306,10 +4329,14 @@ public func createAudioCapturer(options: AudioCapturerOptions, callback: AsyncCa
  * @param { AsyncCallback<AudioRenderer> } callback - Callback used to return the result. If the operation is
  *     successful, **err** is **undefined** and **data** is the AudioRenderer instance obtained; otherwise, **err** is
  *     an error object.
+ * @throws { BusinessException } 6800101 - Thrown before scheduling the callback if the stream uses
+ *     AudioSampleFormat.SampleFormatInvalid.
+ * @throws { BusinessException } 6800301 - Reported through the callback if native renderer creation fails.
  */
 @!APILevel[
     since: "26.1.0",
-    syscap: "SystemCapability.Multimedia.Audio.Renderer"
+    syscap: "SystemCapability.Multimedia.Audio.Renderer",
+    throwexception: true
 ]
 public func createAudioRenderer(options: AudioRendererOptions, callback: AsyncCallback<AudioRenderer>): Unit
 
