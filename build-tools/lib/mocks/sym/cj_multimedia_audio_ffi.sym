@@ -53,6 +53,7 @@ FfiMMAAudioManagerOn;
 FfiMMAASMGetCurrentAudioRendererInfoArray;
 FfiMMAASMGetCurrentAudioCapturerInfoArray;
 FfiMMAARMGetPreferredOutputDeviceForRendererInfo;
+FfiMMAARMGetPreferredOutputDeviceForRendererInfoSync;
 FfiMMAARMOnWithRendererInfo;
 FfiMMAARMSubscribePreferredOutputDeviceChange;
 FfiMMAASeMActivateAudioSession;
