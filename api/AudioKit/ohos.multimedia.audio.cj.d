@@ -251,9 +251,10 @@ public class AudioCapturer {
     /**
      * Subscribes input device change event callback.
      * The event is triggered when input device change for this stream.
+     * If the audio service cannot register the listener, the system logs the error.
      *
      * @param { Callback1Argument<AudioDeviceDescriptors> } callback - Callback used to listen device change event.
-     * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
+     * @throws { BusinessException } 6800301 - The native object or callback bridge is unavailable. Thrown synchronously.
      */
     @!APILevel[
         since: "26.1.0",
@@ -274,9 +275,10 @@ public class AudioCapturer {
     /**
      * Subscribes audio capturer info change event callback.
      * The event is triggered when input device change for this stream.
+     * If the audio service cannot register the listener, the system logs the error.
      *
      * @param { Callback1Argument<AudioCapturerChangeInfo> } callback - Callback used to listen device change event.
-     * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
+     * @throws { BusinessException } 6800301 - The native object or callback bridge is unavailable. Thrown synchronously.
      */
     @!APILevel[
         since: "26.1.0",
@@ -1981,7 +1983,7 @@ public class AudioRenderer {
      * The event is triggered when output device change for this stream.
      *
      * @param { Callback1Argument<AudioDeviceDescriptors> } callback - Callback used to listen device change event.
-     * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
+     * @throws { BusinessException } 6800301 - The native object or callback bridge is unavailable. Thrown synchronously.
      */
     @!APILevel[
         since: "26.1.0",
@@ -1994,7 +1996,7 @@ public class AudioRenderer {
      * The event is triggered when output device change for this stream.
      *
      * @param { Callback1Argument<AudioStreamDeviceChangeInfo> } callback - Callback used to listen device change event.
-     * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
+     * @throws { BusinessException } 6800301 - The native object or callback bridge is unavailable. Thrown synchronously.
      */
     @!APILevel[
         since: "26.1.0",
@@ -2245,6 +2247,7 @@ public class AudioRoutingManager {
      * @param { DeviceFlag } deviceFlag - Audio device flag.
      * @param { Callback1Argument<DeviceChangeAction> } callback - Callback used to obtain the device update details.
      * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
+     * @throws { BusinessException } 6800301 - Thrown synchronously if registering the callback fails.
      */
     @!APILevel[
         since: "26.1.0",
@@ -2269,6 +2272,7 @@ public class AudioRoutingManager {
      * @param { DeviceUsage } deviceUsage - Audio device usage.
      * @param { Callback1Argument<DeviceChangeAction> } callback - Callback used to obtain the device update details.
      * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
+     * @throws { BusinessException } 6800301 - Thrown synchronously if registering the callback fails.
      */
     @!APILevel[
         since: "26.1.0",
@@ -2363,6 +2367,7 @@ public class AudioRoutingManager {
      * @param { Callback1Argument<AudioDeviceDescriptors> } callback - Callback used to obtain the
      *     changed preferred devices information.
      * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
+     * @throws { BusinessException } 6800301 - Thrown synchronously if registering the callback fails.
      */
     @!APILevel[
         since: "26.1.0",
@@ -2783,9 +2788,11 @@ public class AudioSessionManager {
      * Listens for audio session deactivated event. When the audio session is deactivated,
      * registered clients will receive the callback.
      *
+     * If the audio service cannot register the listener, the system logs the error.
+     *
      * @param { Callback1Argument<AudioSessionDeactivatedEvent> } callback -
      *     Callback invoked for the audio session deactivated event. [since 23]
-     * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
+     * @throws { BusinessException } 6800301 - Thrown synchronously if the native object or callback bridge is invalid.
      */
     @!APILevel[
         since: "26.1.0",
@@ -3156,9 +3163,11 @@ public class AudioStreamManager {
      * Listens for audio renderer change events. When there is any audio renderer change,
      * registered clients will receive the callback.
      *
+     * If the audio service cannot register the listener, the system logs the error.
+     *
      * @param { Callback1Argument<AudioRendererChangeInfoArray> } callback - Callback invoked for the audio renderer change
      *     event.
-     * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
+     * @throws { BusinessException } 6800301 - Thrown synchronously if the native object or callback bridge is invalid.
      */
     @!APILevel[
         since: "26.1.0",
@@ -3181,9 +3190,11 @@ public class AudioStreamManager {
      * Listens for audio capturer change events. When there is any audio capturer change,
      * registered clients will receive the callback.
      *
+     * If the audio service cannot register the listener, the system logs the error.
+     *
      * @param { Callback1Argument<AudioCapturerChangeInfoArray> } callback - Callback invoked for the audio capturer change
      *     event.
-     * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
+     * @throws { BusinessException } 6800301 - Thrown synchronously if the native object or callback bridge is invalid.
      */
     @!APILevel[
         since: "26.1.0",
@@ -3257,8 +3268,10 @@ public class AudioVolumeGroupManager {
     /**
      * Listens for ringer mode change events. This method uses a callback to get ringer mode changes.
      *
+     * If the audio service cannot register the listener, the system logs the error.
+     *
      * @param { Callback1Argument<AudioRingMode> } callback - Callback used to get the updated ringer mode.
-     * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
+     * @throws { BusinessException } 6800301 - Thrown synchronously if the native object or callback bridge is invalid.
      */
     @!APILevel[
         since: "26.1.0",
@@ -3281,7 +3294,7 @@ public class AudioVolumeGroupManager {
      *
      * @param { Callback1Argument<MicStateChangeEvent> } callback - Callback used to get the system microphone state change
      *     event.
-     * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
+     * @throws { BusinessException } 6800301 - Thrown synchronously if the native object or callback bridge is invalid.
      */
     @!APILevel[
         since: "26.1.0",
