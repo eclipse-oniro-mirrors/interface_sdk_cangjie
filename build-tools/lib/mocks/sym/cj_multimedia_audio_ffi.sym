@@ -54,6 +54,7 @@ FfiMMAASMGetCurrentAudioRendererInfoArray;
 FfiMMAASMGetCurrentAudioCapturerInfoArray;
 FfiMMAARMGetPreferredOutputDeviceForRendererInfo;
 FfiMMAARMOnWithRendererInfo;
+FfiMMAARMSubscribePreferredOutputDeviceChange;
 FfiMMAASeMActivateAudioSession;
 FfiMMAASeMDeactivateAudioSession;
 FfiMMAASeMIsAudioSessionActivated;
