@@ -59,10 +59,12 @@ public class AudioCapturer {
      * Starts this audio capturer to start capturing audio data. This API uses an asynchronous callback to return the
      * result.
      *
+     * If the capturer cannot start, for example due to its state, a focus request failure, or a system error, the
+     * callback reports 6800301. See the system logs for details.
+     *
      * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**; otherwise, **err** is an error object.
-     * @throws { BusinessException } 6800301 - Reported through the callback if starting the audio capturer fails due to
-     *     a state error, focus preemption failure, or a system error. See the system logs for details.
+     * @throws { BusinessException } 6800301 - System error. Return by callback.
      */
     @!APILevel[
         since: "26.1.0",
@@ -87,7 +89,7 @@ public class AudioCapturer {
      *
      * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**; otherwise, **err** is an error object.
-     * @throws { BusinessException } 6800301 - Reported through the callback if the audio capturer cannot be stopped.
+     * @throws { BusinessException } 6800301 - System error. Return by callback.
      */
     @!APILevel[
         since: "26.1.0",
@@ -100,7 +102,7 @@ public class AudioCapturer {
      *
      * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**; otherwise, **err** is an error object.
-     * @throws { BusinessException } 6800301 - Reported through the callback if the audio capturer cannot be released.
+     * @throws { BusinessException } 6800301 - System error. Return by callback.
      */
     @!APILevel[
         since: "26.1.0",
@@ -157,8 +159,8 @@ public class AudioCapturer {
      *
      * @param { Int64 } frame - Number of frames to trigger the event. The value must be greater than 0.
      * @param { Callback1Argument<Int64> } callback - Callback invoked when the event is triggered.
-     * @throws { BusinessException } 6800101 - The frame value must be greater than 0.
-     * @throws { BusinessException } 6800301 - Failed to register the callback.
+     * @throws { BusinessException } 6800101 - Parameter verification failed.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -183,9 +185,9 @@ public class AudioCapturer {
      *
      * @param { Int64 } frame - Period during which frame capturing is listened. The value must be greater than 0.
      * @param { Callback1Argument<Int64> } callback - Callback invoked when the event is triggered.
-     * @throws { BusinessException } 6800101 - The frame value must be greater than 0.
-     * @throws { BusinessException } 6800103 - A period reached callback is already registered.
-     * @throws { BusinessException } 6800301 - Failed to register the callback.
+     * @throws { BusinessException } 6800101 - Parameter verification failed.
+     * @throws { BusinessException } 6800103 - Unsupported state.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -207,7 +209,7 @@ public class AudioCapturer {
      * Subscribes audio state change event callback.
      *
      * @param { Callback1Argument<AudioState> } callback - Callback used to listen for the audio state change event.
-     * @throws { BusinessException } 6800301 - Thrown synchronously if registering the callback fails.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -230,7 +232,7 @@ public class AudioCapturer {
      * triggered when audio recording is interrupted.
      *
      * @param { Callback1Argument<InterruptEvent> } callback - Callback used to listen for interrupt callback.
-     * @throws { BusinessException } 6800301 - Thrown synchronously if registering the callback fails.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -254,7 +256,7 @@ public class AudioCapturer {
      * If the audio service cannot register the listener, the system logs the error.
      *
      * @param { Callback1Argument<AudioDeviceDescriptors> } callback - Callback used to listen device change event.
-     * @throws { BusinessException } 6800301 - The native object or callback bridge is unavailable. Thrown synchronously.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -278,7 +280,7 @@ public class AudioCapturer {
      * If the audio service cannot register the listener, the system logs the error.
      *
      * @param { Callback1Argument<AudioCapturerChangeInfo> } callback - Callback used to listen device change event.
-     * @throws { BusinessException } 6800301 - The native object or callback bridge is unavailable. Thrown synchronously.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -301,7 +303,7 @@ public class AudioCapturer {
      * more data.
      *
      * @param { Callback1Argument<ArrayBuffer> } callback - Callback with the buffer to read.
-     * @throws { BusinessException } 6800301 - Thrown if subscribing to audio data read events fails.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -1259,7 +1261,7 @@ public enum AudioErrors {
     ErrorIllegalState
     |
     /**
-     * Invalid parameter.
+     * Parameter verification failed.
      */
     @!APILevel[
         since: "26.1.0",
@@ -1570,7 +1572,7 @@ public class AudioRenderer {
      * @param { AsyncCallback<AudioEffectMode> } callback - Callback used to return the result. If the operation is
      *     successful, **err** is **undefined** and **data** is the audio effect mode obtained; otherwise, **err** is an
      *     error object.
-     * @throws { BusinessException } 6800301 - Reported through the callback if the renderer instance is unavailable.
+     * @throws { BusinessException } 6800301 - System error. Return by callback.
      */
     @!APILevel[
         since: "26.1.0",
@@ -1584,8 +1586,8 @@ public class AudioRenderer {
      * @param { AudioEffectMode } mode - Audio effect mode to set.
      * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**; otherwise, **err** is an error object.
-     * @throws { BusinessException } 6800101 - Reported through the callback if the audio effect mode is invalid.
-     * @throws { BusinessException } 6800301 - Reported through the callback if setting the audio effect mode fails.
+     * @throws { BusinessException } 6800101 - Parameter verification failed. Return by callback.
+     * @throws { BusinessException } 6800301 - System error. Return by callback.
      */
     @!APILevel[
         since: "26.1.0",
@@ -1596,10 +1598,12 @@ public class AudioRenderer {
     /**
      * Starts this audio renderer. This API uses an asynchronous callback to return the result.
      *
+     * If the renderer cannot start, for example due to its state, a focus request failure, or a system error, the
+     * callback reports 6800301. See the system logs for details.
+     *
      * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**; otherwise, **err** is an error object.
-     * @throws { BusinessException } 6800301 - Reported through the callback if starting the audio renderer fails due to
-     *     a state error, focus preemption failure, or a system error. See the system logs for details.
+     * @throws { BusinessException } 6800301 - System error. Return by callback.
      */
     @!APILevel[
         since: "26.1.0",
@@ -1634,7 +1638,7 @@ public class AudioRenderer {
      *
      * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**; otherwise, **err** is an error object.
-     * @throws { BusinessException } 6800301 - Reported through the callback if draining the renderer buffer fails.
+     * @throws { BusinessException } 6800301 - System error. Return by callback.
      */
     @!APILevel[
         since: "26.1.0",
@@ -1649,9 +1653,8 @@ public class AudioRenderer {
      *
      * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**; otherwise, **err** is an error object.
-     * @throws { BusinessException } 6800103 - Reported through the callback if the current state does not allow
-     *     flushing.
-     * @throws { BusinessException } 6800301 - Reported through the callback if the audio renderer is unavailable.
+     * @throws { BusinessException } 6800103 - Unsupported state. Return by callback.
+     * @throws { BusinessException } 6800301 - System error. Return by callback.
      */
     @!APILevel[
         since: "26.1.0",
@@ -1664,7 +1667,7 @@ public class AudioRenderer {
      *
      * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**; otherwise, **err** is an error object.
-     * @throws { BusinessException } 6800301 - Reported through the callback if the audio renderer cannot be paused.
+     * @throws { BusinessException } 6800301 - System error. Return by callback.
      */
     @!APILevel[
         since: "26.1.0",
@@ -1677,7 +1680,7 @@ public class AudioRenderer {
      *
      * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**; otherwise, **err** is an error object.
-     * @throws { BusinessException } 6800301 - Reported through the callback if the audio renderer cannot be stopped.
+     * @throws { BusinessException } 6800301 - System error. Return by callback.
      */
     @!APILevel[
         since: "26.1.0",
@@ -1690,7 +1693,7 @@ public class AudioRenderer {
      *
      * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**; otherwise, **err** is an error object.
-     * @throws { BusinessException } 6800301 - Reported through the callback if the audio renderer cannot be released.
+     * @throws { BusinessException } 6800301 - System error. Return by callback.
      */
     @!APILevel[
         since: "26.1.0",
@@ -1711,8 +1714,8 @@ public class AudioRenderer {
     /**
      * Sets the playback speed.
      *
-     * @param { Float64 } speed - Playback rate, which ranges from 0.25 to 4.0.
-     * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
+     * @param { Float64 } speed - Playback speed to set, in the range [0.125, 4.0], inclusive.
+     * @throws { BusinessException } 6800101 - Parameter verification failed.
      */
     @!APILevel[
         since: "26.1.0",
@@ -1723,7 +1726,7 @@ public class AudioRenderer {
     /**
      * Obtains the playback speed.
      *
-     * @returns { Float64 } Playback rate, which ranges from 0.25 to 4.0.
+     * @returns { Float64 } Current playback speed.
      */
     @!APILevel[
         since: "26.1.0",
@@ -1748,10 +1751,8 @@ public class AudioRenderer {
      * @param { Float64 } volume - Volume to set, which is in the range [0.0, 1.0].
      * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**; otherwise, **err** is an error object.
-     * @throws { BusinessException } 6800104 - Reported through the callback if the volume is less than 0.0 or greater
-     *     than 1.0.
-     * @throws { BusinessException } 6800301 - Reported through the callback if the audio renderer cannot set the
-     *     volume.
+     * @throws { BusinessException } 6800104 - Unsupported parameter value. Return by callback.
+     * @throws { BusinessException } 6800301 - System error. Return by callback.
      */
     @!APILevel[
         since: "26.1.0",
@@ -1774,8 +1775,8 @@ public class AudioRenderer {
      *
      * @param { Float64 } volume - Target volume, within the range [0.0, 1.0].
      * @param { Int32 } duration - Time range during which the ramp applies, in ms.
-     * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
-     * @throws { BusinessException } 6800103 - State error. Operation is not permitted at current state.
+     * @throws { BusinessException } 6800101 - Parameter verification failed.
+     * @throws { BusinessException } 6800103 - Unsupported state.
      */
     @!APILevel[
         since: "26.1.0",
@@ -1829,8 +1830,8 @@ public class AudioRenderer {
      * Sets the audio channel blending mode. This API returns the result synchronously.
      *
      * @param { ChannelBlendMode } mode - Audio channel blending mode.
-     * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
-     * @throws { BusinessException } 6800103 - State error. Operation is not permitted at current state.
+     * @throws { BusinessException } 6800101 - Parameter verification failed.
+     * @throws { BusinessException } 6800103 - Unsupported state.
      */
     @!APILevel[
         since: "26.1.0",
@@ -1870,16 +1871,18 @@ public class AudioRenderer {
      * STREAM_USAGE_VOICE_COMMUNICATION/STREAM_USAGE_VIDEO_COMMUNICATION/STREAM_USAGE_VOICE_MESSAGE.
      * Setting the device will only takes effect if no other accessory such as headphones are in use
      *
+     * An invalid device type causes 6800101 to be thrown synchronously. The callback reports 6800103 if the stream
+     * usage is unsupported or the default device cannot be set, and 6800301 if the renderer is unavailable.
+     *
      * @param { DeviceType } deviceType - the available deviceTypes are
      *                                    EARPIECE: Built-in earpiece
      *                                    SPEAKER: Built-in speaker
      *                                    DEFAULT: System default output device
      * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation is successful,
      *     **err** is **undefined**; otherwise, **err** is an error object.
-     * @throws { BusinessException } 6800101 - Thrown synchronously if the device type is invalid.
-     * @throws { BusinessException } 6800103 - Reported through the callback if the stream usage is unsupported
-     *     or the default output device cannot be set.
-     * @throws { BusinessException } 6800301 - Reported through the callback if the audio renderer is unavailable.
+     * @throws { BusinessException } 6800101 - Parameter verification failed.
+     * @throws { BusinessException } 6800103 - Unsupported state. Return by callback.
+     * @throws { BusinessException } 6800301 - System error. Return by callback.
      */
     @!APILevel[
         since: "26.1.0",
@@ -1892,7 +1895,7 @@ public class AudioRenderer {
      * triggered when audio playback is interrupted.
      *
      * @param { Callback1Argument<InterruptEvent> } callback - Callback used to listen for interrupt callback.
-     * @throws { BusinessException } 6800301 - Thrown synchronously if registering the callback fails.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -1917,7 +1920,7 @@ public class AudioRenderer {
      *
      * @param { Int64 } frame - Number of frames to trigger the event. The value must be greater than 0.
      * @param { Callback1Argument<Int64> } callback - Callback invoked when the event is triggered.
-     * @throws { BusinessException } 6800301 - Failed to register the callback.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -1942,7 +1945,7 @@ public class AudioRenderer {
      *
      * @param { Int64 } frame - Period during which frame rendering is listened. The value must be greater than 0.
      * @param { Callback1Argument<Int64> } callback - Callback invoked when the event is triggered.
-     * @throws { BusinessException } 6800301 - Failed to register the callback.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -1964,7 +1967,7 @@ public class AudioRenderer {
      * Subscribes audio renderer state change event callback.
      *
      * @param { Callback1Argument<AudioState> } callback - Callback invoked when state change.
-     * @throws { BusinessException } 6800301 - Thrown synchronously if registering the callback fails.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -1987,7 +1990,7 @@ public class AudioRenderer {
      * The event is triggered when output device change for this stream.
      *
      * @param { Callback1Argument<AudioDeviceDescriptors> } callback - Callback used to listen device change event.
-     * @throws { BusinessException } 6800301 - The native object or callback bridge is unavailable. Thrown synchronously.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -2000,7 +2003,7 @@ public class AudioRenderer {
      * The event is triggered when output device change for this stream.
      *
      * @param { Callback1Argument<AudioStreamDeviceChangeInfo> } callback - Callback used to listen device change event.
-     * @throws { BusinessException } 6800301 - The native object or callback bridge is unavailable. Thrown synchronously.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -2033,7 +2036,7 @@ public class AudioRenderer {
      * more data.
      *
      * @param { AudioRendererWriteDataCallback } callback - Audio renderer write data callback.
-     * @throws { BusinessException } 6800301 - Thrown if subscribing to audio data write events fails.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -2236,7 +2239,7 @@ public class AudioRoutingManager {
      * @param { DeviceFlag } deviceFlag - Audio device flag.
      * @returns { ?AudioDeviceDescriptors } Device list.
      *     Returns Some([]) if the result is empty, and None if the query fails.
-     * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
+     * @throws { BusinessException } 6800101 - Parameter verification failed.
      */
     @!APILevel[
         since: "26.1.0",
@@ -2250,8 +2253,8 @@ public class AudioRoutingManager {
      *
      * @param { DeviceFlag } deviceFlag - Audio device flag.
      * @param { Callback1Argument<DeviceChangeAction> } callback - Callback used to obtain the device update details.
-     * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
-     * @throws { BusinessException } 6800301 - Thrown synchronously if registering the callback fails.
+     * @throws { BusinessException } 6800101 - Parameter verification failed.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -2275,8 +2278,8 @@ public class AudioRoutingManager {
      *
      * @param { DeviceUsage } deviceUsage - Audio device usage.
      * @param { Callback1Argument<DeviceChangeAction> } callback - Callback used to obtain the device update details.
-     * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
-     * @throws { BusinessException } 6800301 - Thrown synchronously if registering the callback fails.
+     * @throws { BusinessException } 6800101 - Parameter verification failed.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -2301,8 +2304,8 @@ public class AudioRoutingManager {
      * @param { AudioRendererInfo } rendererInfo - Audio renderer information.
      * @param { Callback1Argument<AudioDeviceDescriptors> } callback - Callback used to obtain the changed prefer devices
      *     information.
-     * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
-     * @throws { BusinessException } 6800301 - Thrown if registering the callback fails.
+     * @throws { BusinessException } 6800101 - Parameter verification failed.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -2327,7 +2330,7 @@ public class AudioRoutingManager {
      * @param { DeviceUsage } deviceUsage - Audio device type (classified by usage).
      * @returns { ?AudioDeviceDescriptors } Device list.
      *     Returns Some([]) if the result is empty, and None if the query fails.
-     * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
+     * @throws { BusinessException } 6800101 - Parameter verification failed.
      */
     @!APILevel[
         since: "26.1.0",
@@ -2341,7 +2344,7 @@ public class AudioRoutingManager {
      * @param { AudioCapturerInfo } capturerInfo - Audio capturer information.
      * @returns { ?AudioDeviceDescriptors } Information about the input device with the highest priority.
      *     Returns Some([]) if the result is empty, and None if the query fails.
-     * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
+     * @throws { BusinessException } 6800101 - Parameter verification failed.
      */
     @!APILevel[
         since: "26.1.0",
@@ -2370,8 +2373,8 @@ public class AudioRoutingManager {
      * @param { AudioCapturerInfo } capturerInfo - Audio capturer information.
      * @param { Callback1Argument<AudioDeviceDescriptors> } callback - Callback used to obtain the
      *     changed preferred devices information.
-     * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
-     * @throws { BusinessException } 6800301 - Thrown synchronously if registering the callback fails.
+     * @throws { BusinessException } 6800101 - Parameter verification failed.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -2796,7 +2799,7 @@ public class AudioSessionManager {
      *
      * @param { Callback1Argument<AudioSessionDeactivatedEvent> } callback -
      *     Callback invoked for the audio session deactivated event. [since 23]
-     * @throws { BusinessException } 6800301 - Thrown synchronously if the native object or callback bridge is invalid.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -3155,7 +3158,7 @@ public class AudioStreamManager {
      * @param { StreamUsage } usage - Audio stream usage.
      * @returns { ?AudioEffectInfoArray } Information about the audio effect mode.
      *     Returns Some([]) if the result is empty, and None if the query fails.
-     * @throws { BusinessException } 6800101 - Parameter verification failed. The parameter value is invalid.
+     * @throws { BusinessException } 6800101 - Parameter verification failed.
      */
     @!APILevel[
         since: "26.1.0",
@@ -3171,7 +3174,7 @@ public class AudioStreamManager {
      *
      * @param { Callback1Argument<AudioRendererChangeInfoArray> } callback - Callback invoked for the audio renderer change
      *     event.
-     * @throws { BusinessException } 6800301 - Thrown synchronously if the native object or callback bridge is invalid.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -3198,7 +3201,7 @@ public class AudioStreamManager {
      *
      * @param { Callback1Argument<AudioCapturerChangeInfoArray> } callback - Callback invoked for the audio capturer change
      *     event.
-     * @throws { BusinessException } 6800301 - Thrown synchronously if the native object or callback bridge is invalid.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -3241,8 +3244,8 @@ public class AudioVolumeManager {
      *
      * @param { Int32 } groupId - Volume group ID. The default value is **DEFAULT_VOLUME_GROUP_ID**.
      * @returns { AudioVolumeGroupManager } VolumeGroupManager instance.
-     * @throws { BusinessException } 6800101 - The specified volume group is invalid or cannot be obtained.
-     * @throws { BusinessException } 6800301 - The audio volume manager instance is unavailable.
+     * @throws { BusinessException } 6800101 - Parameter verification failed.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -3275,7 +3278,7 @@ public class AudioVolumeGroupManager {
      * If the audio service cannot register the listener, the system logs the error.
      *
      * @param { Callback1Argument<AudioRingMode> } callback - Callback used to get the updated ringer mode.
-     * @throws { BusinessException } 6800301 - Thrown synchronously if the native object or callback bridge is invalid.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -3298,7 +3301,7 @@ public class AudioVolumeGroupManager {
      *
      * @param { Callback1Argument<MicStateChangeEvent> } callback - Callback used to get the system microphone state change
      *     event.
-     * @throws { BusinessException } 6800301 - Thrown synchronously if the native object or callback bridge is invalid.
+     * @throws { BusinessException } 6800301 - System error.
      */
     @!APILevel[
         since: "26.1.0",
@@ -4294,14 +4297,16 @@ public func getAudioManager(): ?AudioManager
 /**
  * Creates an AudioCapturer instance. This API uses an asynchronous callback to return the result.
  *
+ * If the sample format is AudioSampleFormat.SampleFormatInvalid, the API throws 6800101 synchronously before
+ * scheduling the callback. The callback reports 6800301 if native capturer creation fails due to invalid audio
+ * configuration, a permission check failure, or a system error.
+ *
  * @param { AudioCapturerOptions } options - Capturer configurations.
  * @param { AsyncCallback<AudioCapturer> } callback - Callback used to return the result. If the operation is
  *     successful, **err** is **undefined** and **data** is the AudioCapturer instance obtained; otherwise, **err** is
  *     an error object.
- * @throws { BusinessException } 6800101 - Thrown before scheduling the callback if the stream uses
- *     AudioSampleFormat.SampleFormatInvalid.
- * @throws { BusinessException } 6800301 - Reported through the callback if native capturer creation fails because of
- *     invalid audio configuration, a permission check failure, or a system error.
+ * @throws { BusinessException } 6800101 - Parameter verification failed.
+ * @throws { BusinessException } 6800301 - System error. Return by callback.
  */
 @!APILevel[
     since: "26.1.0",
@@ -4329,13 +4334,15 @@ public func createAudioCapturer(options: AudioCapturerOptions, callback: AsyncCa
  * If you want to use AudioRenderer api to implement a music playback application, there are also many interactive
  * scenes to consider, see **Developing an Audio Application** in best practices document.
  *
+ * If the sample format is AudioSampleFormat.SampleFormatInvalid, the API throws 6800101 synchronously before
+ * scheduling the callback. The callback reports 6800301 if native renderer creation fails.
+ *
  * @param { AudioRendererOptions } options - Renderer configurations.
  * @param { AsyncCallback<AudioRenderer> } callback - Callback used to return the result. If the operation is
  *     successful, **err** is **undefined** and **data** is the AudioRenderer instance obtained; otherwise, **err** is
  *     an error object.
- * @throws { BusinessException } 6800101 - Thrown before scheduling the callback if the stream uses
- *     AudioSampleFormat.SampleFormatInvalid.
- * @throws { BusinessException } 6800301 - Reported through the callback if native renderer creation fails.
+ * @throws { BusinessException } 6800101 - Parameter verification failed.
+ * @throws { BusinessException } 6800301 - System error. Return by callback.
  */
 @!APILevel[
     since: "26.1.0",
