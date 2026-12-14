@@ -17,6 +17,7 @@
 
 package ohos.multimedia.media
 
+import ohos.array_buffer.ArrayBuffer
 import ohos.business_exception.*
 import ohos.callback_invoke.*
 import ohos.labels.APILevel
@@ -187,13 +188,13 @@ public class AVDataSrcDescriptor {
         since: "26.1.0",
         syscap: "SystemCapability.Multimedia.Media.AVPlayer"
     ]
-    public mut prop callback: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32>
+    public mut prop callback: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32>
 
     /**
      * AVDataSrcDescriptor constructor.
      *
      * @param { Int64 } fileSize - Size of the file, in bytes. The value **-1** means the file size is unknown.
-     * @param { Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32> } callback - Callback function
+     * @param { Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32> } callback - Callback function
      *     implemented by users, which is used to fill data.
      */
     @!APILevel[
@@ -202,7 +203,7 @@ public class AVDataSrcDescriptor {
     ]
     public init(
         fileSize: Int64,
-        callback: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32>
+        callback: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32>
     )
 }
 
@@ -257,39 +258,38 @@ public class PixelMapParams {
     syscap: "SystemCapability.Multimedia.Media.AVImageGenerator"
 ]
 public enum AVImageQueryOptions {
-    
     /**
-      * The key frame at or next to the specified time is selected.
+     * The key frame at or next to the specified time is selected.
      */
     @!APILevel[
         since: "22",
         syscap: "SystemCapability.Multimedia.Media.AVImageGenerator"
     ]
     AvImageQueryNextSync
-    | 
-    
+    |
+
     /**
-      * The key frame at or prior to the specified time is selected.
+     * The key frame at or prior to the specified time is selected.
      */
     @!APILevel[
         since: "22",
         syscap: "SystemCapability.Multimedia.Media.AVImageGenerator"
     ]
     AvImageQueryPreviousSync
-    | 
-    
+    |
+
     /**
-      * The key frame closest to the specified time is selected.
+     * The key frame closest to the specified time is selected.
      */
     @!APILevel[
         since: "22",
         syscap: "SystemCapability.Multimedia.Media.AVImageGenerator"
     ]
     AvImageQueryClosestSync
-    | 
-    
+    |
+
     /**
-      * The frame (not necessarily a key frame) closest to the specified time is selected.
+     * The frame (not necessarily a key frame) closest to the specified time is selected.
      */
     @!APILevel[
         since: "22",
@@ -300,7 +300,6 @@ public enum AVImageQueryOptions {
 }
 
 extend AVImageQueryOptions <: ToString {
-    
     /**
      * Converts the AVImageQueryOptions to its string representation.
      * @returns { String } A string representation of the AVImageQueryOptions.
@@ -313,7 +312,6 @@ extend AVImageQueryOptions <: ToString {
 }
 
 extend AVImageQueryOptions <: Equatable<AVImageQueryOptions> {
-    
     /**
      * Compares this AVImageQueryOptions with another for equality.
      * @param { AVImageQueryOptions } other - The AVImageQueryOptions to compare with.
@@ -324,7 +322,7 @@ extend AVImageQueryOptions <: Equatable<AVImageQueryOptions> {
         syscap: "SystemCapability.Multimedia.Media.AVImageGenerator"
     ]
     public operator func ==(other: AVImageQueryOptions): Bool
-    
+
     /**
      * Compares this AVImageQueryOptions with another for inequality.
      * @param { AVImageQueryOptions } other - The AVImageQueryOptions to compare with.
@@ -501,7 +499,7 @@ public func createAVMetadataExtractor(callback: AsyncCallback<AVMetadataExtracto
 public class AVMetadataExtractor {
     /**
      * Media file descriptor, which specifies the data source. Before obtaining metadata, you must set the data source
-     * through either **fdSrc** or **dataSrc**.
+     * through **fdSrc**.
      *
      * There is a media file that stores continuous assets, the address offset is 0, and the byte length is 100. Its
      * file descriptor is **AVFileDescriptor { fd = resourceHandle; offset = 0; length = 100; }**.
@@ -1147,10 +1145,12 @@ public class AVPlayer {
      *     to end the **SeekContinuous** mode.
      * @param { ?SeekMode } [mode] - Seek mode based on the video I frame. The default value is **SeekPrevSync**.
      *     **Set this parameter only for video playback.**
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func seek(timeMs: Int32, mode!: ?SeekMode = None): Unit
 
@@ -1335,10 +1335,12 @@ public class AVPlayer {
      * other AVPlayer,
      * AVMetadataExtractor, AVImageGenerator, or AVTranscoder instance. Competition occurs when multiple AVPlayers use
      * the same resource handle to read and write files at the same time, resulting in errors in obtaining data.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public mut prop url: ?String
 
@@ -1358,7 +1360,7 @@ public class AVPlayer {
      *
      * Video 2 (address offset: 101; byte length: 50)
      *
-     * Video 3 (address offset: 151, byte length: 150)
+     * Video 3 (address offset: 151; byte length: 150)
      *
      * 1. To play video 1: AVFileDescriptor { fd = resource handle; offset = 0; length = 100; }
      * 2. To play video 2: AVFileDescriptor { fd = resource handle; offset = 101; length = 50; }
@@ -1369,10 +1371,12 @@ public class AVPlayer {
      * **NOTE**
      *
      * WebM is no longer supported.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public mut prop fdSrc: ?AVFileDescriptor
 
@@ -1400,10 +1404,12 @@ public class AVPlayer {
      * **NOTE**
      *
      * WebM is no longer supported.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public mut prop dataSrc: ?AVDataSrcDescriptor
 
@@ -1415,10 +1421,12 @@ public class AVPlayer {
      * and can be set only when the AVPlayer is in the prepared, playing, paused, or completed state.
      *
      * This setting is not supported in live mode.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public mut prop loop: Bool
 
@@ -1428,10 +1436,12 @@ public class AVPlayer {
      * and can be set only when the AVPlayer is in the prepared, playing, paused, or completed state.
      *
      * To take effect, this property must be set before play() is called for the first time.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public mut prop audioInterruptMode: ?InterruptMode
 
@@ -1444,10 +1454,12 @@ public class AVPlayer {
      * This parameter can be set only when the AVPlayer is in the initialized state.
      *
      * To take effect, this property must be set before prepare() is called for the first time.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public mut prop audioRendererInfo: ?AudioRendererInfo
 
@@ -1459,10 +1471,12 @@ public class AVPlayer {
      * The value **-1** indicates an invalid value.
      *
      * In live mode, **-1** is returned by default.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public prop currentTime: Int32
 
@@ -1474,19 +1488,23 @@ public class AVPlayer {
      * The value **-1** indicates an invalid value.
      *
      * In live mode, **-1** is returned by default.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public prop duration: Int32
 
     /**
      * AVPlayer state. It can be used as a query parameter when the AVPlayer is in any state.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public prop state: AVPlayerState
 
@@ -1502,10 +1520,12 @@ public class AVPlayer {
      * scenarios).
      *
      * Create a surface ID through XComponent.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public mut prop surfaceId: ?String
 
@@ -1515,10 +1535,12 @@ public class AVPlayer {
      * completed state.
      *
      * The value **0** indicates an invalid value.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public prop width: Int32
 
@@ -1527,10 +1549,12 @@ public class AVPlayer {
      * or completed state.
      *
      * The value **0** indicates an invalid value.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public prop height: Int32
 
@@ -1538,10 +1562,12 @@ public class AVPlayer {
      * Video scale type. The default value is **VideoScaleTypeFit**. It is a dynamic property
      *
      * and can be set only when the AVPlayer is in the prepared, playing, paused, or completed state.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public mut prop videoScaleType: ?VideoScaleType
 
@@ -1572,10 +1598,12 @@ public class AVPlayer {
      *
      * @param { Callback1Argument<Float32> } callback - Callback invoked when the event is triggered.
      *     It reports the effective volume.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func onVolumeChange(callback: Callback1Argument<Float32>): Unit
 
@@ -1585,10 +1613,12 @@ public class AVPlayer {
      * the completed state is reported through the #stateChange event.
      *
      * @param { Callback0Argument } callback - Callback invoked when the event is triggered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func onEndOfStream(callback: Callback0Argument): Unit
 
@@ -1600,10 +1630,12 @@ public class AVPlayer {
      *     For video playback, #SeekMode may cause the actual position to be different from that
      *     requested by the user.The exact position can be obtained from the currentTime attribute. The time
      *     in this callback only means that the requested seek operation is complete.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func onSeekDone(callback: Callback1Argument<Int32>): Unit
 
@@ -1612,10 +1644,12 @@ public class AVPlayer {
      *
      * @param { Callback1Argument<Int32> } callback - Callback invoked when the event is triggered.
      *     It reports the effective bit rate.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func onBitrateDone(callback: Callback1Argument<Int32>): Unit
 
@@ -1625,10 +1659,12 @@ public class AVPlayer {
      * a successful seek operation.
      *
      * @param { Callback1Argument<Int32> } callback - Callback used to return the current time.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func onTimeUpdate(callback: Callback1Argument<Int32>): Unit
 
@@ -1638,10 +1674,12 @@ public class AVPlayer {
      * special streams that trigger duration changes. The **'durationUpdate'** event is not supported in live mode.
      *
      * @param { Callback1Argument<Int32> } callback - Callback used to return the resource duration.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func onDurationUpdate(callback: Callback1Argument<Int32>): Unit
 
@@ -1652,10 +1690,12 @@ public class AVPlayer {
      * of the display service.
      *
      * @param { Callback0Argument } callback - Callback invoked when the event is triggered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func onStartRenderFrame(callback: Callback0Argument): Unit
 
@@ -1665,10 +1705,12 @@ public class AVPlayer {
      * perform corresponding processing based on different audio interruption events.
      *
      * @param { Callback1Argument<InterruptEvent> } callback - Callback invoked when the event is triggered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func onAudioInterrupt(callback: Callback1Argument<InterruptEvent>): Unit
 
@@ -1679,10 +1721,12 @@ public class AVPlayer {
      * @param { Callback1Argument<Array<Int32>> } callback - Callback used to listen for the playback event return
      *     available bitrate list. It returns an array that holds the available bit rates.
      *     If the array length is 0, no bit rate can be set.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func onAvailableBitrates(callback: Callback1Argument<Array<Int32>>): Unit
 
@@ -1727,10 +1771,12 @@ public class AVPlayer {
      *
      * @param { Callback1Argument<AudioStreamDeviceChangeInfo> } callback - Callback used to return the output device
      *     descriptor of the current audio stream and the change reason.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func onAudioOutputDeviceChangeWithInfo(callback: Callback1Argument<AudioStreamDeviceChangeInfo>): Unit
 
@@ -1741,10 +1787,12 @@ public class AVPlayer {
      * The event is triggered when the external subtitle is updated.
      *
      * @param { Callback1Argument<SubtitleInfo> } callback - Callback invoked when the subtitle is updated.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func onSubtitleUpdate(callback: Callback1Argument<SubtitleInfo>): Unit
 
@@ -1755,10 +1803,12 @@ public class AVPlayer {
      * applied.
      *
      * @param { Callback1Argument<Array<MediaDescription>> } callback - Callback invoked when the event is triggered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func onTrackInfoUpdate(callback: Callback1Argument<Array<MediaDescription>>): Unit
 
@@ -1768,10 +1818,12 @@ public class AVPlayer {
      * The event is triggered when the amplitude changes.
      *
      * @param { Callback1Argument<Array<Float32>> } callback - Callback invoked when the event is triggered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func onAmplitudeUpdate(callback: Callback1Argument<Array<Float32>>): Unit
 
@@ -1780,10 +1832,12 @@ public class AVPlayer {
      * current state to the target state.
      *
      * @param { OnAVPlayerStateChangeHandle } callback - Callback invoked when the event is triggered. The callback receives the new state and the reason for the state change.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func onStateChange(callback: OnAVPlayerStateChangeHandle): Unit
 
@@ -1791,10 +1845,12 @@ public class AVPlayer {
      * Subscribes to the video size change event. The event is triggered when the video width and height change.
      *
      * @param { OnVideoSizeChangeHandler } callback - Callback invoked when the event is triggered. The callback receives the video width and height.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func onVideoSizeChange(callback: OnVideoSizeChangeHandler): Unit
 
@@ -1802,10 +1858,12 @@ public class AVPlayer {
      * Subscribes to the track selection change event. The event is triggered when a track is selected or deselected.
      *
      * @param { OnTrackChangeHandler } callback - Callback invoked when the event is triggered. The callback receives the track index and whether the track is selected.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func onTrackChange(callback: OnTrackChangeHandler): Unit
 
@@ -1813,10 +1871,12 @@ public class AVPlayer {
      * Subscribes to the buffering update event. The event is triggered when the buffering status of the network stream changes.
      *
      * @param { OnBufferingUpdateHandler } callback - Callback invoked when the event is triggered. The callback receives the buffering info type and the corresponding value.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func onBufferingUpdate(callback: OnBufferingUpdateHandler): Unit
 
@@ -1824,10 +1884,12 @@ public class AVPlayer {
      * Subscribes to the playback rate change completion event. The event is triggered when the playback rate setting is complete.
      *
      * @param { OnPlaybackRateDone } callback - Callback invoked when the event is triggered. The callback receives the playback rate that has been set.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func onPlaybackRateDone(callback: OnPlaybackRateDone): Unit
 
@@ -1839,10 +1901,12 @@ public class AVPlayer {
      *     If this parameter is specified, only the specified callback is unregistered.
      *     Otherwise, all callbacks associated with the **volumeChange** event will be
      *     unregistered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func offVolumeChange(callback!: ?Callback1Argument<Float32> = None): Unit
 
@@ -1853,10 +1917,12 @@ public class AVPlayer {
      *     If this parameter is specified, only the specified callback is unregistered.
      *     Otherwise, all callbacks associated with the **endOfStream** event will be
      *     unregistered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func offEndOfStream(callback!: ?Callback0Argument = None): Unit
 
@@ -1870,10 +1936,12 @@ public class AVPlayer {
      *     only means that the requested seek operation is complete.
      *     If this parameter is specified, only the specified callback is unregistered.
      *     Otherwise, all callbacks associated with the **seekDone** event will be unregistered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func offSeekDone(callback!: ?Callback1Argument<Int32> = None): Unit
 
@@ -1885,10 +1953,12 @@ public class AVPlayer {
      *     If this parameter is specified, only the specified callback is unregistered.
      *     Otherwise, all callbacks associated with the **bitrateDone** event will be
      *     unregistered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func offBitrateDone(callback!: ?Callback1Argument<Int32> = None): Unit
 
@@ -1899,10 +1969,12 @@ public class AVPlayer {
      *     If this parameter is specified, only the specified callback is unregistered.
      *     Otherwise, all callbacks associated with the **timeUpdate** event will be
      *     unregistered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func offTimeUpdate(callback!: ?Callback1Argument<Int32> = None): Unit
 
@@ -1913,10 +1985,12 @@ public class AVPlayer {
      *     If this parameter is specified, only the specified callback is unregistered.
      *     Otherwise, all callbacks associated with the **durationUpdate** event will be
      *     unregistered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func offDurationUpdate(callback!: ?Callback1Argument<Int32> = None): Unit
 
@@ -1927,10 +2001,12 @@ public class AVPlayer {
      *     If this parameter is specified, only the specified callback is unregistered.
      *     Otherwise, all callbacks associated with the **startRenderFrame** event will be
      *     unregistered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func offStartRenderFrame(callback!: ?Callback0Argument = None): Unit
 
@@ -1940,10 +2016,12 @@ public class AVPlayer {
      * @param { ?Callback1Argument<InterruptEvent> } [callback] - Callback invoked when the event is triggered. If this
      *     parameter is specified, only the specified callback is unregistered. Otherwise, all callbacks
      *     associated with the **audioInterrupt** event will be unregistered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func offAudioInterrupt(callback!: ?Callback1Argument<InterruptEvent> = None): Unit
 
@@ -1956,10 +2034,12 @@ public class AVPlayer {
      *     If this parameter is specified, only the specified callback is unregistered.
      *     Otherwise, all callbacks associated with the **availableBitrates** event will be
      *     unregistered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func offAvailableBitrates(callback!: ?Callback1Argument<Array<Int32>> = None): Unit
 
@@ -1970,10 +2050,12 @@ public class AVPlayer {
      * error message.
      *     If this parameter is specified, only the specified callback is unregistered.
      *     Otherwise, all callbacks associated with the **error** event will be unregistered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func offError(callback!: ?Callback0Argument = None): Unit
 
@@ -1985,10 +2067,12 @@ public class AVPlayer {
      *     descriptor of the current audio stream and the change reason. If this parameter is specified, only
      *     the specified callback is unregistered. Otherwise, all callbacks associated with the
      *     **audioOutputDeviceChangeWithInfo** event will be unregistered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func offAudioOutputDeviceChangeWithInfo(callback!: ?Callback1Argument<AudioStreamDeviceChangeInfo> = None): Unit
 
@@ -1998,10 +2082,12 @@ public class AVPlayer {
      * @param { ?Callback1Argument<SubtitleInfo> } [callback] - Callback that has been registered to listen for subtitle
      *     update events. If this parameter is specified, only the specified callback is unregistered. Otherwise,
      *     all callbacks associated with the **subtitleUpdate** event will be unregistered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func offSubtitleUpdate(callback!: ?Callback1Argument<SubtitleInfo> = None): Unit
 
@@ -2012,10 +2098,12 @@ public class AVPlayer {
      *     for track information updates. If this parameter is specified, only the specified callback is
      *     unregistered. Otherwise, all callbacks associated with the **trackInfoUpdate** event will be
      *     unregistered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func offTrackInfoUpdate(callback!: ?Callback1Argument<Array<MediaDescription>> = None): Unit
 
@@ -2025,10 +2113,12 @@ public class AVPlayer {
      * @param { ?Callback1Argument<Array<Float32>> } [callback] - Callback that has been registered to listen for amplitude
      *     updates. If this parameter is specified, only the specified callback is unregistered. Otherwise, all
      *     callbacks associated with the **amplitudeUpdate** event will be unregistered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func offAmplitudeUpdate(callback!: ?Callback1Argument<Array<Float32>> = None): Unit
 
@@ -2039,10 +2129,12 @@ public class AVPlayer {
      *     If this parameter is specified, only the specified callback is unregistered.
      *     Otherwise, all callbacks associated with the **stateChange** event will be
      *     unregistered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func offStateChange(callback!: ?OnAVPlayerStateChangeHandle = None): Unit
 
@@ -2053,10 +2145,12 @@ public class AVPlayer {
      *     If this parameter is specified, only the specified callback is unregistered.
      *     Otherwise, all callbacks associated with the **videoSizeChange** event will be
      *     unregistered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func offVideoSizeChange(callback!: ?OnVideoSizeChangeHandler = None): Unit
 
@@ -2067,10 +2161,12 @@ public class AVPlayer {
      *     If this parameter is specified, only the specified callback is unregistered.
      *     Otherwise, all callbacks associated with the **trackChange** event will be
      *     unregistered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func offTrackChange(callback!: ?OnTrackChangeHandler = None): Unit
 
@@ -2081,10 +2177,12 @@ public class AVPlayer {
      *     If this parameter is specified, only the specified callback is unregistered.
      *     Otherwise, all callbacks associated with the **bufferingUpdate** event will be
      *     unregistered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func offBufferingUpdate(callback!: ?OnBufferingUpdateHandler = None): Unit
 
@@ -2095,10 +2193,12 @@ public class AVPlayer {
      *     If this parameter is specified, only the specified callback is unregistered.
      *     Otherwise, all callbacks associated with the **playbackRateDone** event will be
      *     unregistered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func offPlaybackRateDone(callback!: ?OnPlaybackRateDone = None): Unit
 
@@ -2691,8 +2791,7 @@ public class AVRecorder {
      * @param { AsyncCallback<AVRecorderConfig> } callback - Callback used to return the result. If
      * the operation is
      *     successful, **err** is **undefined** and **data** is the real-time configuration obtained;
-     * otherwise, **err**
-     *     is an error object.
+     *     otherwise, **err** is an error object.
      * @throws { BusinessException } 5400102 - Operate not permit. Return by callback.
      * @throws { BusinessException } 5400103 - IO error. Return by callback.
      * @throws { BusinessException } 5400105 - Service died. Return by callback.
@@ -2826,9 +2925,8 @@ public class AVRecorder {
      * getInputSurface() again for re-
      * recording.
      *
-     * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation
-     * is successful,
-     *     **err** is **undefined**; otherwise, **err** is an error object.
+     * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the
+     *     operation is successful, **err** is **undefined**; otherwise, **err** is an error object.
      * @throws { BusinessException } 5400102 - Operate not permit. Return by callback.
      * @throws { BusinessException } 5400103 - IO error. Return by callback.
      * @throws { BusinessException } 5400105 - Service died. Return by callback.
@@ -2850,9 +2948,9 @@ public class AVRecorder {
      * getInputSurface() again for re-
      * recording.
      *
-     * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation
-     * is successful,
-     *     **err** is **undefined**; otherwise, **err** is an error object.
+     * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the
+     *     operation is successful, **err** is **undefined**; otherwise, **err** is an error object.
+     * @throws { BusinessException } 5400102 - Operate not permit. Return by callback.
      * @throws { BusinessException } 5400103 - IO error. Return by callback.
      * @throws { BusinessException } 5400105 - Service died. Return by callback.
      */
@@ -2868,9 +2966,8 @@ public class AVRecorder {
      *
      * After the resources are released, you can no longer perform any operation on the AVRecorder instance.
      *
-     * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation
-     * is successful,
-     *     **err** is **undefined**; otherwise, **err** is an error object.
+     * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the
+     *     operation is successful, **err** is **undefined**; otherwise, **err** is an error object.
      * @throws { BusinessException } 5400105 - Service died. Return by callback.
      */
     @!APILevel[
@@ -2935,8 +3032,7 @@ public class AVRecorder {
      * @param { AsyncCallback<AudioCapturerChangeInfo> } callback - Callback used to return the result. If
      * the operation is
      *     successful, **err** is **undefined** and **data** is the AudioCapturerChangeInfo object obtained;
-     * otherwise, **err**
-     *     is an error object.
+     *     otherwise, **err** is an error object.
      * @throws { BusinessException } 5400102 - Operation not allowed. Return by callback.
      * @throws { BusinessException } 5400103 - IO error. Return by callback.
      * @throws { BusinessException } 5400105 - Service died. Return by callback.
@@ -2979,10 +3075,13 @@ public class AVRecorder {
      * Subscribes to the AVRecorder state change event. The event is triggered when the AVRecorder switches from the current state to the target state.
      *
      * @param { OnAVRecorderStateChangeHandler } callback - Callback invoked when the event is triggered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
+     * @throws { BusinessException } 5400105 - Service died.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVRecorder"
+        syscap: "SystemCapability.Multimedia.Media.AVRecorder",
+        throwexception: true
     ]
     public func onStateChange(callback: OnAVRecorderStateChangeHandler): Unit
 
@@ -2990,10 +3089,13 @@ public class AVRecorder {
      * Subscribes to audio capturer change events. The event is triggered when the audio capturer configuration changes.
      *
      * @param { Callback1Argument<AudioCapturerChangeInfo> } callback - Callback invoked when the event is triggered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
+     * @throws { BusinessException } 5400105 - Service died.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVRecorder"
+        syscap: "SystemCapability.Multimedia.Media.AVRecorder",
+        throwexception: true
     ]
     public func onAudioCapturerChange(callback: Callback1Argument<AudioCapturerChangeInfo>): Unit
 
@@ -3920,17 +4022,6 @@ public class AVRecorderConfig {
     public mut prop fileGenerationMode: ?FileGenerationMode
 
     /**
-     * Rotation angle of the recorded video, in degrees. The value can be 0 (default), 90, 180, or 270 for MP4 videos.
-     * <br>You are advised to use **AVMetadata.videoOrientation** instead. If both parameters are set,
-     * **AVMetadata.videoOrientation** is used.
-     */
-    @!APILevel[
-        since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVRecorder"
-    ]
-    public mut prop rotation: ?Int32
-
-    /**
      * Metadata. For details, see **AVMetadata**.
      */
     @!APILevel[
@@ -4356,7 +4447,7 @@ public class AVTranscoderConfig {
     public mut prop audioCodec: ?CodecMimeType
 
     /**
-     * Container format of the output video file. Currently, only MP4 is supported.
+     * Container format of the output video file. Currently, MP4 and M4A are supported.
      */
     @!APILevel[
         since: "26.1.0",
@@ -4412,8 +4503,8 @@ public class AVTranscoderConfig {
      * default value is 48 kbit/s.
      * @param { ?CodecMimeType } [audioCodec] - Encoding format of the output video. If the specified format is not supported, prepare will faile.
      * The default value is **AudioAac**.
-     * @param { ?ContainerFormatType } fileFormat - Container format of the output video file. Currently, only MP4
-     * is supported.
+     * @param { ?ContainerFormatType } fileFormat - Container format of the output video file. Currently, MP4 and M4A
+     * are supported.
      * @param { ?Int32 } [videoBitrate] - Bitrate of the output video, in bit/s. The default bitrate depends on the
      * resolution of the output video. The default bitrate is 1 Mbit/s for the resolution in the range [240p, 480P], 2
      * Mbit/s for the range (480P,720P], 4 Mbit/s for the range (720P,1080P], and 8 Mbit/s for 1080p or higher.
@@ -4468,10 +4559,12 @@ public class AVTranscoder {
      * - Competition occurs when multiple AVTranscoders use the same resource handle to read and write files at
      * the same
      * time, resulting in errors in obtaining data.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVTranscoder"
+        syscap: "SystemCapability.Multimedia.Media.AVTranscoder",
+        throwexception: true
     ]
     public mut prop fdSrc: AVFileDescriptor
 
@@ -4489,10 +4582,12 @@ public class AVTranscoder {
      * - Competition occurs when multiple AVTranscoders use the same resource handle to read and write files at
      * the same
      * time, resulting in errors in obtaining data.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVTranscoder"
+        syscap: "SystemCapability.Multimedia.Media.AVTranscoder",
+        throwexception: true
     ]
     public mut prop fdDst: Int32
 
@@ -4641,8 +4736,7 @@ public class AVTranscoder {
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVTranscoder",
-        throwexception: true
+        syscap: "SystemCapability.Multimedia.Media.AVTranscoder"
     ]
     public func onError(callback: Callback0Argument): Unit
 
@@ -4719,6 +4813,16 @@ public class AVTranscoder {
     syscap: "SystemCapability.Multimedia.Media.SoundPool"
 ]
 public class PlayParameters {
+    /**
+     * Playback rate. For details, see AudioRendererRate.
+     * The default value is RenderRateNormal, corresponding to the enumerated value 0.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.Multimedia.Media.SoundPool"
+    ]
+    public mut prop rate: AudioRendererRate
+
     /**
      * Volume of the left channel. The value range is [0.0, 1.0], and the default value is **1.0**.
      *
