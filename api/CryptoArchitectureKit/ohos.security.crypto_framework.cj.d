@@ -17,6 +17,7 @@
 
 package ohos.security.crypto_framework
 
+import ohos.array_buffer.UInt8Array
 import ohos.business_exception.AsyncCallback
 import ohos.labels.APILevel	
 import std.math.numeric.BigInt
@@ -1552,7 +1553,7 @@ public class Verify {
      * The parameters for signature verification must be the same as those for signing.
      *
      * @param { SignSpecItem } itemType - Indicates the specified parameter type.
-     * @param { Array<UInt8> } itemValue - The value of the specified parameter.
+     * @param { UInt8Array } itemValue - The value of the specified parameter.
      * @throws { BusinessException } 801 - This operation is not supported.
      * @throws { BusinessException } 17620001 - Memory operation failed.
      * @throws { BusinessException } 17620002 - Failed to obtain the native object or convert parameters.
@@ -1565,7 +1566,7 @@ public class Verify {
         syscap: "SystemCapability.Security.CryptoFramework.Signature",
         throwexception: true
     ]
-    public func setVerifySpec(itemType: SignSpecItem, itemValue: Array<UInt8>): Unit
+    public func setVerifySpec(itemType: SignSpecItem, itemValue: UInt8Array): Unit
 
     /**
      * Obtains signature verification specifications. Currently, only RSA is supported.
@@ -1969,7 +1970,7 @@ public enum ResultSpec {
         since: "26.1.0",
         syscap: "SystemCapability.Security.CryptoFramework"
     ]
-    Uint8ArrayValue(Array<UInt8>)
+    Uint8ArrayValue(UInt8Array)
     | ...
 }
 

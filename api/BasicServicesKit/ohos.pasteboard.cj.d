@@ -1,5 +1,6 @@
 package ohos.pasteboard
 
+import ohos.array_buffer.ArrayBuffer
 import ohos.business_exception.AsyncCallback
 import ohos.labels.APILevel
 import ohos.multimedia.image.PixelMap
