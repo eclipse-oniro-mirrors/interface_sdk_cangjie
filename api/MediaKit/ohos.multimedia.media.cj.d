@@ -2692,7 +2692,8 @@ public class AVRecorder {
      * @param { AsyncCallback<AVRecorderConfig> } callback - Callback used to return the result. If
      * the operation is
      *     successful, **err** is **undefined** and **data** is the real-time configuration obtained;
-     *     otherwise, **err** is an error object.
+     * otherwise, **err**
+     *     is an error object.
      * @throws { BusinessException } 5400102 - Operate not permit. Return by callback.
      * @throws { BusinessException } 5400103 - IO error. Return by callback.
      * @throws { BusinessException } 5400105 - Service died. Return by callback.
@@ -2826,8 +2827,9 @@ public class AVRecorder {
      * getInputSurface() again for re-
      * recording.
      *
-     * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the
-     *     operation is successful, **err** is **undefined**; otherwise, **err** is an error object.
+     * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation
+     * is successful,
+     *     **err** is **undefined**; otherwise, **err** is an error object.
      * @throws { BusinessException } 5400102 - Operate not permit. Return by callback.
      * @throws { BusinessException } 5400103 - IO error. Return by callback.
      * @throws { BusinessException } 5400105 - Service died. Return by callback.
@@ -2849,9 +2851,9 @@ public class AVRecorder {
      * getInputSurface() again for re-
      * recording.
      *
-     * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the
-     *     operation is successful, **err** is **undefined**; otherwise, **err** is an error object.
-     * @throws { BusinessException } 5400102 - Operate not permit. Return by callback.
+     * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation
+     * is successful,
+     *     **err** is **undefined**; otherwise, **err** is an error object.
      * @throws { BusinessException } 5400103 - IO error. Return by callback.
      * @throws { BusinessException } 5400105 - Service died. Return by callback.
      */
@@ -2867,8 +2869,9 @@ public class AVRecorder {
      *
      * After the resources are released, you can no longer perform any operation on the AVRecorder instance.
      *
-     * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the
-     *     operation is successful, **err** is **undefined**; otherwise, **err** is an error object.
+     * @param { AsyncCallback<Unit> } callback - Callback used to return the result. If the operation
+     * is successful,
+     *     **err** is **undefined**; otherwise, **err** is an error object.
      * @throws { BusinessException } 5400105 - Service died. Return by callback.
      */
     @!APILevel[
@@ -2933,7 +2936,8 @@ public class AVRecorder {
      * @param { AsyncCallback<AudioCapturerChangeInfo> } callback - Callback used to return the result. If
      * the operation is
      *     successful, **err** is **undefined** and **data** is the AudioCapturerChangeInfo object obtained;
-     *     otherwise, **err** is an error object.
+     * otherwise, **err**
+     *     is an error object.
      * @throws { BusinessException } 5400102 - Operation not allowed. Return by callback.
      * @throws { BusinessException } 5400103 - IO error. Return by callback.
      * @throws { BusinessException } 5400105 - Service died. Return by callback.
