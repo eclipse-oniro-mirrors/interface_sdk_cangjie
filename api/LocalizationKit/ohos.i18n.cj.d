@@ -335,7 +335,7 @@ public class System {
 
     /**
      * Obtains the current system language.
-     * To listen for system language changes, enable listening for CommonEventManager.COMMON_EVENT_LOCALE_CHANGED.
+     * To listen for system language changes, enable listening for Support.COMMON_EVENT_LOCALE_CHANGED.
      *
      * @returns { String } Language ID.
      */
@@ -347,7 +347,7 @@ public class System {
 
     /**
      * Obtains the current system country/region.
-     * To listen for system region changes, enable listening for CommonEventManager.COMMON_EVENT_LOCALE_CHANGED.
+     * To listen for system region changes, enable listening for Support.COMMON_EVENT_LOCALE_CHANGED.
      *
      * @returns { String } Country/region ID.
      */
