@@ -1261,7 +1261,7 @@ public enum AudioErrors {
     ErrorIllegalState
     |
     /**
-     * Parameter verification failed.
+     * Invalid parameter.
      */
     @!APILevel[
         since: "26.1.0",
@@ -4310,6 +4310,7 @@ public func getAudioManager(): ?AudioManager
  */
 @!APILevel[
     since: "26.1.0",
+    permission: "ohos.permission.MICROPHONE",
     syscap: "SystemCapability.Multimedia.Audio.Capturer",
     throwexception: true
 ]
