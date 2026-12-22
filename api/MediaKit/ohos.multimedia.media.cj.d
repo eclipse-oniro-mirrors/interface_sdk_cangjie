@@ -1061,7 +1061,6 @@ public class AVPlayer {
      * or completed state. This API uses an asynchronous callback to return the result.
      *
      * @param { AsyncCallback<Unit> } callback - Callback used to return the result.
-     * @throws { BusinessException } 801 - Capability not supported. Return by callback.
      * @throws { BusinessException } 5400102 - Operation not allowed. Return by callback.
      */
     @!APILevel[
@@ -4372,8 +4371,8 @@ public class AVTranscoderConfig {
     public mut prop videoBitrate: ?Int32
 
     /**
-     * Encoding format of the output video. If the specified format is not supported, prepare will faile.
-     * Default value: AudioAac
+     * Encoding format of the output video. Currently, only AVC and HEVC are supported.
+     * If the source video is in HEVC format, the default value is **HEVC**. Otherwise, the default value is **AVC**.
      */
     @!APILevel[
         since: "26.1.0",
@@ -4406,7 +4405,7 @@ public class AVTranscoderConfig {
      *
      * @param { ?Int32 } [audioBitrate] - Bitrate of the output audio, in bit/s. The value range is [1-500000]. The
      * default value is 48 kbit/s.
-     * @param { ?CodecMimeType } [audioCodec] - Encoding format of the output video. If the specified format is not supported, prepare will faile.
+     * @param { ?CodecMimeType } [audioCodec] - Encoding format of the output audio. If the specified format is not supported, prepare will fail.
      * The default value is **AudioAac**.
      * @param { ?ContainerFormatType } fileFormat - Container format of the output video file. Currently, MP4 and M4A
      * are supported.
