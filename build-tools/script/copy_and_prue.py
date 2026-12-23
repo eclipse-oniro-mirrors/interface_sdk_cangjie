@@ -151,6 +151,32 @@ def prune_non_lto_static_libs(destination):
     remove_files_in_subdirs(os.path.join(destination, "runtime/lib"), runtime_lib_patterns)
 
 
+def move_pcre2_libs_to_parent(destination):
+    """
+    高版本SDK的runtime/lib/<arch>/pcre2目录下存放了pcre相关动态库，
+    将其移动到上级目录并删除pcre2目录
+    :param destination: 目标目录路径
+    """
+    arch_dirs = [
+        "linux_ohos_aarch64_cjnative",
+        "linux_ohos_x86_64_cjnative"
+    ]
+    for arch_dir in arch_dirs:
+        pcre2_dir = os.path.join(destination, "runtime", "lib", arch_dir, "pcre2")
+        if not os.path.isdir(pcre2_dir):
+            continue
+        parent_dir = os.path.dirname(pcre2_dir)
+        for name in os.listdir(pcre2_dir):
+            if not (name.startswith("libpcre") and ".so" in name):
+                continue
+            src = os.path.join(pcre2_dir, name)
+            dst = os.path.join(parent_dir, name)
+            if os.path.lexists(dst):
+                os.remove(dst)
+            shutil.move(src, dst)
+        remove_directory_safely(pcre2_dir)
+
+
 def move_dtsparser_to_config(destination):
     """
     如果存在cangjie/tools/dtsparser，则将其移动到cangjie/tools/config
@@ -178,6 +204,8 @@ def main():
     # 不支持LTO时，删除静态库；支持LTO时，保留这些静态库用于LTO链接
     if not args.support_lto:
         prune_non_lto_static_libs(args.destination)
+
+    move_pcre2_libs_to_parent(args.destination)
 
     move_dtsparser_to_config(args.destination)
 
