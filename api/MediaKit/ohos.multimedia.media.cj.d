@@ -3623,7 +3623,7 @@ public class EncoderInfo {
         since: "26.1.0",
         syscap: "SystemCapability.Multimedia.Media.AVRecorder"
     ]
-    public mut prop bitRate: ?Range
+    public mut prop bitRate: ?EncoderInfoRange
 
     /**
      * Video frame rate range, with the minimum and maximum frame rates specified, in fps.
@@ -3633,7 +3633,7 @@ public class EncoderInfo {
         since: "26.1.0",
         syscap: "SystemCapability.Multimedia.Media.AVRecorder"
     ]
-    public mut prop frameRate: ?Range
+    public mut prop frameRate: ?EncoderInfoRange
 
     /**
      * Video frame width range, with the minimum and maximum widths specified, in px.
@@ -3643,7 +3643,7 @@ public class EncoderInfo {
         since: "26.1.0",
         syscap: "SystemCapability.Multimedia.Media.AVRecorder"
     ]
-    public mut prop width: ?Range
+    public mut prop width: ?EncoderInfoRange
 
     /**
      * Video frame height range, with the minimum and maximum heights specified, in px.
@@ -3653,7 +3653,7 @@ public class EncoderInfo {
         since: "26.1.0",
         syscap: "SystemCapability.Multimedia.Media.AVRecorder"
     ]
-    public mut prop height: ?Range
+    public mut prop height: ?EncoderInfoRange
 
     /**
      * Number of audio channels for the audio capturer, with the minimum and maximum numbers of audio channels
@@ -3664,7 +3664,7 @@ public class EncoderInfo {
         since: "26.1.0",
         syscap: "SystemCapability.Multimedia.Media.AVRecorder"
     ]
-    public mut prop channels: ?Range
+    public mut prop channels: ?EncoderInfoRange
 
     /**
      * Audio sampling rate, including all available audio sampling rates, in Hz. The value depends on the
@@ -3688,13 +3688,13 @@ public class EncoderInfo {
 }
 
 /**
- * Provides Range with lower and upper limit.
+ * Provides EncoderInfoRange with lower and upper limit.
  */
 @!APILevel[
     since: "26.1.0",
     syscap: "SystemCapability.Multimedia.Media.AVRecorder"
 ]
-public class Range {
+public class EncoderInfoRange {
     /**
      * Minimum value.
      */
