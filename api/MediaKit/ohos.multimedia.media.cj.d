@@ -17,6 +17,7 @@
 
 package ohos.multimedia.media
 
+import ohos.array_buffer.ArrayBuffer
 import ohos.business_exception.*
 import ohos.callback_invoke.*
 import ohos.labels.APILevel
@@ -187,13 +188,13 @@ public class AVDataSrcDescriptor {
         since: "26.1.0",
         syscap: "SystemCapability.Multimedia.Media.AVPlayer"
     ]
-    public mut prop callback: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32>
+    public mut prop callback: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32>
 
     /**
      * AVDataSrcDescriptor constructor.
      *
      * @param { Int64 } fileSize - Size of the file, in bytes. The value **-1** means the file size is unknown.
-     * @param { Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32> } callback - Callback function
+     * @param { Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32> } callback - Callback function
      *     implemented by users, which is used to fill data.
      */
     @!APILevel[
@@ -202,7 +203,7 @@ public class AVDataSrcDescriptor {
     ]
     public init(
         fileSize: Int64,
-        callback: Callback3ArgumentWithReturn<Array<UInt8>, UInt32, Int64, Int32>
+        callback: Callback3ArgumentWithReturn<ArrayBuffer, UInt32, Int64, Int32>
     )
 }
 
@@ -257,39 +258,38 @@ public class PixelMapParams {
     syscap: "SystemCapability.Multimedia.Media.AVImageGenerator"
 ]
 public enum AVImageQueryOptions {
-    
     /**
-      * The key frame at or next to the specified time is selected.
+     * The key frame at or next to the specified time is selected.
      */
     @!APILevel[
         since: "22",
         syscap: "SystemCapability.Multimedia.Media.AVImageGenerator"
     ]
     AvImageQueryNextSync
-    | 
-    
+    |
+
     /**
-      * The key frame at or prior to the specified time is selected.
+     * The key frame at or prior to the specified time is selected.
      */
     @!APILevel[
         since: "22",
         syscap: "SystemCapability.Multimedia.Media.AVImageGenerator"
     ]
     AvImageQueryPreviousSync
-    | 
-    
+    |
+
     /**
-      * The key frame closest to the specified time is selected.
+     * The key frame closest to the specified time is selected.
      */
     @!APILevel[
         since: "22",
         syscap: "SystemCapability.Multimedia.Media.AVImageGenerator"
     ]
     AvImageQueryClosestSync
-    | 
-    
+    |
+
     /**
-      * The frame (not necessarily a key frame) closest to the specified time is selected.
+     * The frame (not necessarily a key frame) closest to the specified time is selected.
      */
     @!APILevel[
         since: "22",
@@ -300,7 +300,6 @@ public enum AVImageQueryOptions {
 }
 
 extend AVImageQueryOptions <: ToString {
-    
     /**
      * Converts the AVImageQueryOptions to its string representation.
      * @returns { String } A string representation of the AVImageQueryOptions.
@@ -313,7 +312,6 @@ extend AVImageQueryOptions <: ToString {
 }
 
 extend AVImageQueryOptions <: Equatable<AVImageQueryOptions> {
-    
     /**
      * Compares this AVImageQueryOptions with another for equality.
      * @param { AVImageQueryOptions } other - The AVImageQueryOptions to compare with.
@@ -324,7 +322,7 @@ extend AVImageQueryOptions <: Equatable<AVImageQueryOptions> {
         syscap: "SystemCapability.Multimedia.Media.AVImageGenerator"
     ]
     public operator func ==(other: AVImageQueryOptions): Bool
-    
+
     /**
      * Compares this AVImageQueryOptions with another for inequality.
      * @param { AVImageQueryOptions } other - The AVImageQueryOptions to compare with.
@@ -501,7 +499,7 @@ public func createAVMetadataExtractor(callback: AsyncCallback<AVMetadataExtracto
 public class AVMetadataExtractor {
     /**
      * Media file descriptor, which specifies the data source. Before obtaining metadata, you must set the data source
-     * through either **fdSrc** or **dataSrc**.
+     * through **fdSrc**.
      *
      * There is a media file that stores continuous assets, the address offset is 0, and the byte length is 100. Its
      * file descriptor is **AVFileDescriptor { fd = resourceHandle; offset = 0; length = 100; }**.
@@ -1262,10 +1260,12 @@ public class AVPlayer {
      *
      * @param { AsyncCallback<PlaybackInfo> } callback - Callback used to return the playback
      *     information.
+     * @throws { BusinessException } 5400102 - Operation not allowed. Return by callback.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVPlayer"
+        syscap: "SystemCapability.Multimedia.Media.AVPlayer",
+        throwexception: true
     ]
     public func getPlaybackInfo(callback: AsyncCallback<PlaybackInfo>): Unit
 
@@ -2979,10 +2979,13 @@ public class AVRecorder {
      * Subscribes to the AVRecorder state change event. The event is triggered when the AVRecorder switches from the current state to the target state.
      *
      * @param { OnAVRecorderStateChangeHandler } callback - Callback invoked when the event is triggered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
+     * @throws { BusinessException } 5400105 - Service died.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVRecorder"
+        syscap: "SystemCapability.Multimedia.Media.AVRecorder",
+        throwexception: true
     ]
     public func onStateChange(callback: OnAVRecorderStateChangeHandler): Unit
 
@@ -2990,10 +2993,13 @@ public class AVRecorder {
      * Subscribes to audio capturer change events. The event is triggered when the audio capturer configuration changes.
      *
      * @param { Callback1Argument<AudioCapturerChangeInfo> } callback - Callback invoked when the event is triggered.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
+     * @throws { BusinessException } 5400105 - Service died.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVRecorder"
+        syscap: "SystemCapability.Multimedia.Media.AVRecorder",
+        throwexception: true
     ]
     public func onAudioCapturerChange(callback: Callback1Argument<AudioCapturerChangeInfo>): Unit
 
@@ -3920,17 +3926,6 @@ public class AVRecorderConfig {
     public mut prop fileGenerationMode: ?FileGenerationMode
 
     /**
-     * Rotation angle of the recorded video, in degrees. The value can be 0 (default), 90, 180, or 270 for MP4 videos.
-     * <br>You are advised to use **AVMetadata.videoOrientation** instead. If both parameters are set,
-     * **AVMetadata.videoOrientation** is used.
-     */
-    @!APILevel[
-        since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVRecorder"
-    ]
-    public mut prop rotation: ?Int32
-
-    /**
      * Metadata. For details, see **AVMetadata**.
      */
     @!APILevel[
@@ -4356,7 +4351,7 @@ public class AVTranscoderConfig {
     public mut prop audioCodec: ?CodecMimeType
 
     /**
-     * Container format of the output video file. Currently, only MP4 is supported.
+     * Container format of the output video file. Currently, MP4 and M4A are supported.
      */
     @!APILevel[
         since: "26.1.0",
@@ -4376,8 +4371,8 @@ public class AVTranscoderConfig {
     public mut prop videoBitrate: ?Int32
 
     /**
-     * Encoding format of the output video. If the specified format is not supported, prepare will faile.
-     * Default value: AudioAac
+     * Encoding format of the output video. Currently, only AVC and HEVC are supported.
+     * If the source video is in HEVC format, the default value is **HEVC**. Otherwise, the default value is **AVC**.
      */
     @!APILevel[
         since: "26.1.0",
@@ -4410,10 +4405,10 @@ public class AVTranscoderConfig {
      *
      * @param { ?Int32 } [audioBitrate] - Bitrate of the output audio, in bit/s. The value range is [1-500000]. The
      * default value is 48 kbit/s.
-     * @param { ?CodecMimeType } [audioCodec] - Encoding format of the output video. If the specified format is not supported, prepare will faile.
+     * @param { ?CodecMimeType } [audioCodec] - Encoding format of the output audio. If the specified format is not supported, prepare will fail.
      * The default value is **AudioAac**.
-     * @param { ?ContainerFormatType } fileFormat - Container format of the output video file. Currently, only MP4
-     * is supported.
+     * @param { ?ContainerFormatType } fileFormat - Container format of the output video file. Currently, MP4 and M4A
+     * are supported.
      * @param { ?Int32 } [videoBitrate] - Bitrate of the output video, in bit/s. The default bitrate depends on the
      * resolution of the output video. The default bitrate is 1 Mbit/s for the resolution in the range [240p, 480P], 2
      * Mbit/s for the range (480P,720P], 4 Mbit/s for the range (720P,1080P], and 8 Mbit/s for 1080p or higher.
@@ -4468,10 +4463,12 @@ public class AVTranscoder {
      * - Competition occurs when multiple AVTranscoders use the same resource handle to read and write files at
      * the same
      * time, resulting in errors in obtaining data.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVTranscoder"
+        syscap: "SystemCapability.Multimedia.Media.AVTranscoder",
+        throwexception: true
     ]
     public mut prop fdSrc: AVFileDescriptor
 
@@ -4489,10 +4486,12 @@ public class AVTranscoder {
      * - Competition occurs when multiple AVTranscoders use the same resource handle to read and write files at
      * the same
      * time, resulting in errors in obtaining data.
+     * @throws { BusinessException } 5400102 - Operation not allowed.
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVTranscoder"
+        syscap: "SystemCapability.Multimedia.Media.AVTranscoder",
+        throwexception: true
     ]
     public mut prop fdDst: Int32
 
@@ -4641,8 +4640,7 @@ public class AVTranscoder {
      */
     @!APILevel[
         since: "26.1.0",
-        syscap: "SystemCapability.Multimedia.Media.AVTranscoder",
-        throwexception: true
+        syscap: "SystemCapability.Multimedia.Media.AVTranscoder"
     ]
     public func onError(callback: Callback0Argument): Unit
 
@@ -4719,6 +4717,16 @@ public class AVTranscoder {
     syscap: "SystemCapability.Multimedia.Media.SoundPool"
 ]
 public class PlayParameters {
+    /**
+     * Playback rate. For details, see AudioRendererRate.
+     * The default value is RenderRateNormal, corresponding to the enumerated value 0.
+     */
+    @!APILevel[
+        since: "26.1.0",
+        syscap: "SystemCapability.Multimedia.Media.SoundPool"
+    ]
+    public mut prop rate: AudioRendererRate
+
     /**
      * Volume of the left channel. The value range is [0.0, 1.0], and the default value is **1.0**.
      *
